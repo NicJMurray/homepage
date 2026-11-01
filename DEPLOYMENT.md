@@ -49,3 +49,10 @@ Housing uses the existing Pages Git integration with build command `npm run buil
 ## Food
 
 The recipe bank is maintained in `NicJMurray/recipes` and served at `recipes.njmurray.com`. Its Git-connected Pages project is `recipes`, using `npm run build && npm run check` and output directory `dist`. This static-only app uses the existing Pages GitHub authorization, avoiding a separate Workers Builds deployment credential. The homepage keeps only its Food navigation, Recipes card and catalog entry.
+
+
+## Paperclip
+
+Paperclip is maintained in `NicJMurray/paperclip` and served at `paperclip.njmurray.com`. Its Android app saves links, text and images to a private D1 inbox; a scheduled ChatGPT task categorises and publishes the collection weekly. The homepage keeps only the Tech card and catalog entry.
+
+The app uses the existing Pages GitHub authorisation with an advanced-mode Worker and D1, build command `npm run build && npm test`, output `dist`, and preview builds disabled. This avoids a separate Workers Builds deployment token that is unavailable through the current connection. Public routes return only processed records; the inbox and device credentials stay private.

@@ -120,6 +120,18 @@
         "name": "recipes",
         "productionBranch": "main"
       }
+    },
+    {
+      "id": "paperclip",
+      "name": "Paperclip",
+      "category": "tech",
+      "url": "https://paperclip.njmurray.com/",
+      "repository": "https://github.com/NicJMurray/paperclip",
+      "deployment": {
+        "type": "pages",
+        "name": "paperclip",
+        "productionBranch": "main"
+      }
     }
   ]
 }
