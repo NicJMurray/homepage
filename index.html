@@ -26,6 +26,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f4f6f3" />
+    <link rel="stylesheet" href="https://recipes.njmurray.com/shared-admin.css" />
     <style>
       :root {
         --paper: #f4f6f3;
@@ -602,6 +603,72 @@
           padding: 36px 0 34px;
         }
       }
+      .homepage-admin {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        font-size: 0.85rem;
+      }
+
+      .homepage-admin button {
+        padding: 0;
+        border: 0;
+        color: var(--muted);
+        background: transparent;
+        font: inherit;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      .homepage-admin button:disabled {
+        opacity: 0.5;
+        cursor: wait;
+      }
+
+      .site-editor-actions {
+        display: inline-flex;
+        gap: 12px;
+      }
+
+      .homepage-admin [hidden] {
+        display: none;
+      }
+
+      .site-editor-status {
+        max-width: 360px;
+        text-align: right;
+      }
+
+      .site-text-input {
+        display: block;
+        width: 100%;
+        min-height: 1.5em;
+        margin: 0;
+        padding: 6px;
+        resize: vertical;
+        border: 1px solid var(--green);
+        border-radius: 3px;
+        color: inherit;
+        background: var(--surface);
+        font: inherit;
+        line-height: 1.35;
+      }
+
+      .site-editing .card p {
+        position: relative;
+        z-index: 3;
+      }
+
+      .site-editing .section-head h2 {
+        min-width: min(100%, 350px);
+      }
+
+      .site-editing .card:hover {
+        transform: none;
+      }
     </style>
   </head>
   <body>
@@ -627,7 +694,7 @@
         <p class="sr-only" id="sphere-help">Pull back from a ball and release to shoot in the opposite direction. Longer pulls are stronger. Left and right arrow keys aim, up and down change power, and Enter or Space shoots. Escape cancels; Home resets all balls.</p>
         <section class="project-section" id="music" aria-labelledby="music-title">
           <div class="section-head">
-            <h2 id="music-title">Music</h2>
+            <h2 id="music-title" data-content-key="section.music">Music</h2>
           </div>
 
           <div class="grid">
@@ -641,7 +708,7 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="playlist-finder" href="https://playlist.njmurray.com">Spotify Playlist Finder</a></h3>
-              <p>Enter artists or tracks and find public playlists containing that combination.</p>
+              <p data-content-key="description.playlist-finder">Enter artists or tracks and find public playlists containing that combination.</p>
             </article>
 
             <article class="card card--playlists">
@@ -654,7 +721,7 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="playlists" href="https://playlists.njmurray.com">Spotify Playlists</a></h3>
-              <p>A static gallery of my public Spotify playlists.</p>
+              <p data-content-key="description.playlists">A static gallery of my public Spotify playlists.</p>
             </article>
 
             <article class="card card--fresh">
@@ -666,14 +733,14 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="fresh-tracks" href="https://fresh.njmurray.com/">Fresh Tracks</a></h3>
-              <p>Discover artists and tracks crossing over between fresh Spotify playlists.</p>
+              <p data-content-key="description.fresh-tracks">Discover artists and tracks crossing over between fresh Spotify playlists.</p>
             </article>
           </div>
         </section>
 
         <section class="project-section" id="literature" aria-labelledby="literature-title">
           <div class="section-head">
-            <h2 id="literature-title">Literature</h2>
+            <h2 id="literature-title" data-content-key="section.literature">Literature</h2>
           </div>
 
           <div class="grid">
@@ -686,7 +753,7 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="books" href="https://books.njmurray.com">Reading List</a></h3>
-              <p>Books I have read, imported from Goodreads and grouped by year and rating.</p>
+              <p data-content-key="description.books">Books I have read, imported from Goodreads and grouped by year and rating.</p>
             </article>
 
             <article class="card card--words">
@@ -698,14 +765,14 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="rare-words" href="https://rare-words.njmurray.com">Rare Word Explorer</a></h3>
-              <p>Upload text and surface rare words for vocabulary study and Anki cards.</p>
+              <p data-content-key="description.rare-words">Upload text and surface rare words for vocabulary study and Anki cards.</p>
             </article>
           </div>
         </section>
 
         <section class="project-section" id="art" aria-labelledby="art-title">
           <div class="section-head">
-            <h2 id="art-title">Art</h2>
+            <h2 id="art-title" data-content-key="section.art">Art</h2>
           </div>
 
           <div class="grid">
@@ -719,7 +786,7 @@
                   </svg>
                 </button>
                 <h3><a class="card__link" data-project="photography" href="https://photography.njmurray.com/">Photography</a></h3>
-                <p>My first few months with a Fujifilm</p>
+                <p data-content-key="description.photography">My first few months with a Fujifilm</p>
               </span>
               <span class="card__image" aria-hidden="true">
                 <img
@@ -736,7 +803,7 @@
 
         <section class="project-section" id="food" aria-labelledby="food-title">
           <div class="section-head">
-            <h2 id="food-title">Food</h2>
+            <h2 id="food-title" data-content-key="section.food">Food</h2>
           </div>
           <div class="grid">
             <article class="card card--recipes">
@@ -749,14 +816,14 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="recipes" href="https://recipes.njmurray.com/">Recipes</a></h3>
-              <p>A personal recipe book, with simple lunches, proper dinners and the ones worth making again.</p>
+              <p data-content-key="description.recipes">A personal recipe book, with simple lunches, proper dinners and the ones worth making again.</p>
             </article>
           </div>
         </section>
 
         <section class="project-section" id="finance" aria-labelledby="finance-title">
           <div class="section-head">
-            <h2 id="finance-title">Finance</h2>
+            <h2 id="finance-title" data-content-key="section.finance">Finance</h2>
           </div>
           <div class="grid">
             <article class="card card--finance">
@@ -767,14 +834,14 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="housing" href="https://finance.njmurray.com/">Rent vs Buy vs Invest</a></h3>
-              <p>Compare renting and investing with buying a London flat. Explore future wealth, monthly costs and market scenarios.</p>
+              <p data-content-key="description.housing">Compare renting and investing with buying a London flat. Explore future wealth, monthly costs and market scenarios.</p>
             </article>
           </div>
         </section>
 
         <section class="project-section" id="tech" aria-labelledby="tech-title">
           <div class="section-head">
-            <h2 id="tech-title">Tech</h2>
+            <h2 id="tech-title" data-content-key="section.tech">Tech</h2>
           </div>
 
           <div class="grid">
@@ -787,7 +854,7 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="scraper" href="https://scraper.njmurray.com">Scraper</a></h3>
-              <p>London jobs watcher Worker with KV dedupe, cron checks, and Telegram alerts.</p>
+              <p data-content-key="description.scraper">London jobs watcher Worker with KV dedupe, cron checks, and Telegram alerts.</p>
             </article>
             <article class="card card--paperclip">
               <span class="card__arrow" aria-hidden="true">&#8594;</span>
@@ -797,7 +864,7 @@
                 </svg>
               </button>
               <h3><a class="card__link" data-project="paperclip" href="https://paperclip.njmurray.com/">Paperclip</a></h3>
-              <p>Good reads, useful tools, images and small discoveries. Saved in a tap, sorted weekly.</p>
+              <p data-content-key="description.paperclip">Good reads, useful tools, images and small discoveries. Saved in a tap, sorted weekly.</p>
             </article>
           </div>
         </section>
@@ -805,6 +872,7 @@
 
       <footer>
         <a href="/">&copy; <span id="year"></span> Nic Murray</a>
+        <span class="homepage-admin" id="site-admin" aria-label="Website editing"></span>
       </footer>
     </div>
 
@@ -837,6 +905,8 @@
       <button id="pool-again" type="button" autofocus>Play again</button>
       <button id="pool-dismiss" type="button">Close</button>
     </dialog>
+
+    <script type="module" src="/homepage-admin.js"></script>
 
     <script id="pool-round">
       class PoolRound {

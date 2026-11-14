@@ -42,7 +42,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for the Codex editing workflow and [DEPLOYM
 
 The ten card symbols are playable 48px pool balls. Pull back with a mouse or finger and release to shoot in the opposite direction; a small arrow grows and changes from green to red as power increases. Balls roll across the visible screen, bounce off its edges and each other, and disappear into the pocket at the top right. The pocket and loose balls stay in view while scrolling. A reset button beside the pocket restores all balls to their cards. Keyboard users can focus a ball, aim with Left/Right, change power with Up/Down, and shoot with Enter or Space. Escape cancels aiming and Home resets all balls.
 
-A small inline Canvas 2D renderer wraps each original SVG onto ivory spots on a coloured, lightly textured ball. Its orientation follows distance travelled, with fixed lighting and a shared hemisphere geometry. Rendering is capped at 2x pixel density and 60 frames per second, uses one animation loop, and stops when the balls settle or the page is hidden. Reduced-motion preferences suppress the pocket animation; shots still respond to deliberate input. The fixed-step physics includes friction, equal-mass collisions, and swept pocket detection. There are no new libraries, external assets, or runtime requests; the page remains one HTML document. The Node tests exercise the actual inline physics code.
+A small inline Canvas 2D renderer wraps each original SVG onto ivory spots on a coloured, lightly textured ball. Its orientation follows distance travelled, with fixed lighting and a shared hemisphere geometry. Rendering is capped at 2x pixel density and 60 frames per second, uses one animation loop, and stops when the balls settle or the page is hidden. Reduced-motion preferences suppress the pocket animation; shots still respond to deliberate input. The fixed-step physics includes friction, equal-mass collisions, and swept pocket detection. The pool controls need no libraries, external assets or runtime requests. The Node tests exercise the actual inline physics code.
 
 A pot following a genuine ball-to-ball collision earns a five-second deduction and a brief green indicator beside the pocket. Either ball in a collision can qualify, including chain reactions; each pot earns at most one bonus. A new manual shot clears that ball’s previous collision credit. Direct shots and wall bounces earn no deduction. The result shows elapsed time and total bonuses, with the scored time floored at zero. Bonus-rule records use a separate storage key from the original timing-only records.
 
@@ -57,6 +57,7 @@ Photography now belongs to its own repository and domain. The homepage loads its
 | File | Purpose |
 | --- | --- |
 | `index.html` | Homepage content, layout, navigation, and card links |
+| `homepage-admin.js` | Shared login and browser text editor |
 | `projects.json` | Public project, repository, and deployment catalog |
 | `_headers` | Cloudflare response headers and cache directives |
 | `_redirects` | Legacy photography redirects |
@@ -76,3 +77,11 @@ The Finance section links to the independent housing simulator at `finance.njmur
 ## Food
 
 The Food section links to the independent recipe collection at `recipes.njmurray.com`, maintained in `NicJMurray/recipes`. Its photo hub opens individual recipes with original ingredient amounts, cooking steps, a checklist and print view. The homepage adds only the navigation, card and catalog entry.
+
+## Editing text in the browser
+
+Use **Log in** in the footer with the same recipe editor credentials. A session works on the homepage, recipes and photography without another password prompt. **Edit text** appears after login; it lets you change section headings and project descriptions. **Save changes** publishes the text immediately, while **Cancel** discards the draft. Links, project membership and the layout remain in the source.
+
+The shared editor is hosted by the existing recipes application. It stores plain text overrides in the existing protected Cloudflare D1 database rather than committing everyday edits to GitHub. The homepage keeps its original static HTML as a fallback and applies saved text with `textContent`; no submitted HTML executes. Concurrent edits are checked by revision so one tab cannot silently overwrite another. A failed save retains the local draft. With JavaScript disabled or the editor service unavailable, the original page and app links continue working.
+
+`homepage-admin.js` is the only new local public asset. The shared login component and styles load from `recipes.njmurray.com/shared-admin.{js,css}`. Reuse that component and the allowlisted shared content API when adding future editable areas; keep credentials and database writes on the recipes server.

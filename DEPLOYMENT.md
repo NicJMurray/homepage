@@ -10,7 +10,7 @@
 - Build output directory: `dist`
 - Custom domains: `njmurray.com`, `www.njmurray.com`
 
-The build validates the page and catalog, then stages only `index.html`, `_headers`, `_redirects`, and `projects.json`. Do not use `..` or the repository root as the output directory: that can expose source files and dependencies, and can exceed Pages limits.
+The build validates the page and catalog, then stages only `index.html`, `_headers`, `_redirects`, `projects.json`, and `homepage-admin.js`. Do not use `..` or the repository root as the output directory: that can expose source files and dependencies, and can exceed Pages limits.
 
 ## Publishing through GitHub
 
@@ -56,3 +56,9 @@ The recipe bank is maintained in `NicJMurray/recipes` and served at `recipes.njm
 Paperclip is maintained in `NicJMurray/paperclip` and served at `paperclip.njmurray.com`. Its Android app saves links, text and images to a private D1 inbox; a scheduled ChatGPT task categorises and publishes the collection weekly. The homepage keeps only the Tech card and catalog entry.
 
 The app uses the existing Pages GitHub authorisation with an advanced-mode Worker and D1, build command `npm run build && npm test`, output `dist`, and preview builds disabled. This avoids a separate Workers Builds deployment token that is unavailable through the current connection. Public routes return only processed records; the inbox and device credentials stay private.
+
+## Shared editor
+
+The homepage stays static and needs no additional Cloudflare secrets or bindings. Its allowlisted build now includes `homepage-admin.js`, which calls the existing recipes application at `/api/shared/content/homepage` for public saved text and authenticated updates. Login UI and styles are shared from `https://recipes.njmurray.com/shared-admin.{js,css}`. Publish the recipes shared API before the homepage editor so the login and content endpoints are available. The API allows the exact production homepage origins (`https://njmurray.com` and `https://www.njmurray.com`); preview URLs do not gain edit access.
+
+Saved text belongs to D1, so source deployments do not reset it. Public visitors need no login. Future content keys must be added deliberately to both the page and the server allowlist. The JavaScript adds no credentials to local storage or source files.
