@@ -34,7 +34,7 @@ test('wall-clock time includes rest between shots, freezes on finish, and resets
 });
 test('a shot that immediately enters the pocket starts before it finishes', () => {
   const world = new PoolWorld(), round = new PoolRound(() => 1000);
-  world.pocket = { x: 250, y: 200, radius: 24 };
+  world.pockets = [{ x: 250, y: 200, radius: 24 }];
   const ball = world.add(220, 200);
   world.onMove = () => round.start();
   let result = null; world.onPot = () => { result = round.finish(); };
@@ -69,7 +69,7 @@ test('genuine collisions qualify both balls; direct shots and wall bounces do no
 
 test('a collision pot awards once, and a direct pot awards nothing', () => {
   const world = new PoolWorld(), round = new PoolRound(() => 1000);
-  world.pocket = { x: 300, y: 200, radius: 24 };
+  world.pockets = [{ x: 300, y: 200, radius: 24 }];
   world.onMove = () => round.start();
   world.onPot = ball => { if (ball.collided) round.reward(); };
   const a = world.add(200, 200), b = world.add(248, 200);

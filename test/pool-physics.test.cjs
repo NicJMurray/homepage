@@ -64,10 +64,15 @@ test('a ball held for aiming stays still when another ball hits it', () => {
 
 test('a fast ball crossing the pocket is captured once, even beyond its centre', () => {
   const world = new PoolWorld();
-  world.pocket = { x: 500, y: 50, radius: 24 };
+  const pocket = { x: 500, y: 50, radius: 24 };
+  world.pockets = [pocket];
   const ball = world.add(450, 50);
   let pots = 0;
-  world.onPot = () => pots++;
+  world.onPot = (potted, target) => {
+    assert.equal(potted, ball);
+    assert.equal(target, pocket);
+    pots++;
+  };
   world.shoot(ball, -140, 0);
   world.step(0.08);
   assert.equal(ball.potted, true);
@@ -75,6 +80,26 @@ test('a fast ball crossing the pocket is captured once, even beyond its centre',
   close(ball.vx, 0);
   world.step(1 / 120);
   assert.equal(pots, 1);
+});
+
+test('each corner captures shots and identifies the pocket for the sink animation', () => {
+  const world = new PoolWorld();
+  world.pockets = [
+    { x: 40, y: 40, radius: 24 },
+    { x: 760, y: 40, radius: 24 },
+    { x: 40, y: 560, radius: 24 },
+    { x: 760, y: 560, radius: 24 },
+  ];
+  const potted = new Map();
+  world.onPot = (ball, pocket) => potted.set(ball, pocket);
+  for (const pocket of world.pockets) {
+    const offset = pocket.x < world.width / 2 ? 45 : -45;
+    const ball = world.add(pocket.x + offset, pocket.y);
+    world.shoot(ball, 140 * Math.sign(offset), 0);
+  }
+  world.step(0.05);
+  assert.equal(potted.size, 4);
+  world.balls.forEach((ball, i) => assert.equal(potted.get(ball), world.pockets[i]));
 });
 
 test('rolling orientation follows distance divided by radius', () => {

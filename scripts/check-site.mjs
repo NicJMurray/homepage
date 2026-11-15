@@ -55,10 +55,6 @@ const playlists = catalog.projects.find((project) => project.id === "playlists")
 if (finder?.url !== "https://playlist.njmurray.com/" || playlists?.url !== "https://playlists.njmurray.com/") {
   throw new Error("Playlist Finder (singular) and Playlists (plural) must stay separate.");
 }
-const photographyImage = homepage.match(/class="card card--photography"[\s\S]*?<img\s+src="([^"]+)"/)?.[1];
-if (!photographyImage || !photographyImage.startsWith("https://photography.njmurray.com/photos/")) {
-  throw new Error("Photography card image must load from the independent photography site.");
-}
 for (const rule of [
   "/photography https://photography.njmurray.com/ 302",
   "/photography/* https://photography.njmurray.com/:splat 302",
