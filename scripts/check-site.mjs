@@ -36,7 +36,11 @@ for (const project of catalog.projects) {
   }
   urls.add(url.href);
   if (!/^https:\/\/github\.com\/NicJMurray\/[^/]+$/.test(project.repository)) {
-    throw new Error(`Missing GitHub repository for ${project.id}`);
+    const archive = project.sourceArchive && new URL(project.sourceArchive);
+    if (project.deployment?.method !== "direct-upload" ||
+        !archive || archive.origin !== url.origin || !archive.pathname.endsWith(".zip")) {
+      throw new Error(`Missing GitHub repository or deployment source archive for ${project.id}`);
+    }
   }
   if (!["pages", "worker"].includes(project.deployment?.type) || !project.deployment.name) {
     throw new Error(`Missing Cloudflare deployment mapping for ${project.id}`);

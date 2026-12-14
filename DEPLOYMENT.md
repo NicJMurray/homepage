@@ -62,3 +62,7 @@ The app uses the existing Pages GitHub authorisation with an advanced-mode Worke
 The homepage stays static and needs no additional Cloudflare secrets or bindings. Its allowlisted build now includes `homepage-admin.js`, which calls the existing recipes application at `/api/shared/content/homepage` for public saved text and authenticated updates. Login UI and styles are shared from `https://recipes.njmurray.com/shared-admin.{js,css}`. Publish the recipes shared API before the homepage editor so the login and content endpoints are available. The API allows the exact production homepage origins (`https://njmurray.com` and `https://www.njmurray.com`); preview URLs do not gain edit access.
 
 Saved text belongs to D1, so source deployments do not reset it. Public visitors need no login. Future content keys must be added deliberately to both the page and the server allowlist. The JavaScript adds no credentials to local storage or source files.
+
+## 90 Minutes
+
+The Tech card links to the Android app’s download page at `90minutes.njmurray.com`. It is a separate Workers Static Assets deployment named `90minutes` and publishes a source archive beside the release. The homepage build contains only the card and catalog entry.

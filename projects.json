@@ -132,6 +132,18 @@
         "name": "paperclip",
         "productionBranch": "main"
       }
+    },
+    {
+      "id": "ninety-minutes",
+      "name": "90 Minutes",
+      "category": "tech",
+      "url": "https://90minutes.njmurray.com/",
+      "sourceArchive": "https://90minutes.njmurray.com/source/90minutes-site.zip",
+      "deployment": {
+        "type": "worker",
+        "name": "90minutes",
+        "method": "direct-upload"
+      }
     }
   ]
 }
