@@ -10,7 +10,7 @@
 - Build output directory: `dist`
 - Custom domains: `njmurray.com`, `www.njmurray.com`
 
-The build validates the page and catalog, then stages only `index.html`, `_headers`, `_redirects`, `projects.json`, and `homepage-admin.js`. Do not use `..` or the repository root as the output directory: that can expose source files and dependencies, and can exceed Pages limits.
+The build validates the page and catalog, then stages only the homepage, custom 404, robots file, sitemap, headers, redirects, project catalog, and editor script. Cloudflare Bulk Redirects forward `www.njmurray.com` and the production Pages alias to `https://njmurray.com`, preserving paths and query strings. The homepage sitemap lists the canonical homepage. Subdomain projects manage their own sitemaps. Do not use `..` or the repository root as the output directory: that can expose source files and dependencies, and can exceed Pages limits.
 
 ## Publishing through GitHub
 

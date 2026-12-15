@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.resolve(root, "dist");
-const publicFiles = ["index.html", "_headers", "_redirects", "projects.json", "homepage-admin.js"];
+const publicFiles = ["index.html", "404.html", "robots.txt", "sitemap.xml", "_headers", "_redirects", "projects.json", "homepage-admin.js"];
 
 // Keep the deletion and all copied files inside the dedicated build directory.
 if (path.dirname(output) !== root || path.basename(output) !== "dist") {
