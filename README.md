@@ -85,3 +85,7 @@ Use **Log in** in the footer with the same recipe editor credentials. A session 
 The shared editor is hosted by the existing recipes application. It stores plain text overrides in the existing protected Cloudflare D1 database rather than committing everyday edits to GitHub. The homepage keeps its original static HTML as a fallback and applies saved text with `textContent`; no submitted HTML executes. Concurrent edits are checked by revision so one tab cannot silently overwrite another. A failed save retains the local draft. With JavaScript disabled or the editor service unavailable, the original page and app links continue working.
 
 `homepage-admin.js` is the only new local public asset. The shared login component and styles load from `recipes.njmurray.com/shared-admin.{js,css}`. Reuse that component and the allowlisted shared content API when adding future editable areas; keep credentials and database writes on the recipes server.
+
+## Threepipe News
+
+The Tech section links to [Threepipe News](https://3p.njmurray.com/), a separately hosted ChatGPT Site for client-relevant news and advertising platform updates. Its Sites project ID is in `projects.json`; the homepage does not host or update the feed itself.

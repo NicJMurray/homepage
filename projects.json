@@ -144,6 +144,17 @@
         "name": "90minutes",
         "method": "direct-upload"
       }
+    },
+    {
+      "id": "threepipe-news",
+      "name": "Threepipe News",
+      "category": "tech",
+      "url": "https://3p.njmurray.com/",
+      "deployment": {
+        "type": "sites",
+        "name": "Threepipe News",
+        "projectId": "appgprj_6b2467c1e11881919bfc59a1dceac05a"
+      }
     }
   ]
 }

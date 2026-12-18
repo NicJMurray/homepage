@@ -66,3 +66,7 @@ Saved text belongs to D1, so source deployments do not reset it. Public visitors
 ## 90 Minutes
 
 The Tech card links to the Android app’s download page at `90minutes.njmurray.com`. It is a separate Workers Static Assets deployment named `90minutes` and publishes a source archive beside the release. The homepage build contains only the card and catalog entry.
+
+## Threepipe News
+
+The Tech card points to `3p.njmurray.com`, attached to the existing ChatGPT Sites project for Threepipe News. Cloudflare DNS uses the Sites-provided DNS-only CNAME and domain verification TXT records. Feed content, ratings, reports and the original hosted URL remain with the same Sites project. Manage this deployment through Sites; the homepage build only includes the link.

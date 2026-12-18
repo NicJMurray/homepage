@@ -35,15 +35,19 @@ for (const project of catalog.projects) {
     throw new Error(`Project URL must be unique HTTPS: ${project.id}`);
   }
   urls.add(url.href);
-  if (!/^https:\/\/github\.com\/NicJMurray\/[^/]+$/.test(project.repository)) {
+  if (project.deployment?.type === "sites") {
+    if (!/^appgprj_[a-z0-9]+$/.test(project.deployment.projectId || "")) {
+      throw new Error(`Missing Sites project ID for ${project.id}`);
+    }
+  } else if (!/^https:\/\/github\.com\/NicJMurray\/[^/]+$/.test(project.repository)) {
     const archive = project.sourceArchive && new URL(project.sourceArchive);
     if (project.deployment?.method !== "direct-upload" ||
         !archive || archive.origin !== url.origin || !archive.pathname.endsWith(".zip")) {
       throw new Error(`Missing GitHub repository or deployment source archive for ${project.id}`);
     }
   }
-  if (!["pages", "worker"].includes(project.deployment?.type) || !project.deployment.name) {
-    throw new Error(`Missing Cloudflare deployment mapping for ${project.id}`);
+  if (!["pages", "worker", "sites"].includes(project.deployment?.type) || !project.deployment.name) {
+    throw new Error(`Missing deployment mapping for ${project.id}`);
   }
   if (project.id !== "homepage") {
     if (!cards.has(project.id) || new URL(cards.get(project.id)).href !== url.href) {
