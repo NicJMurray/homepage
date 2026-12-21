@@ -155,6 +155,18 @@
         "name": "Threepipe News",
         "projectId": "appgprj_6b2467c1e11881919bfc59a1dceac05a"
       }
+    },
+    {
+      "id": "weekend-atlas",
+      "name": "Weekend Atlas",
+      "category": "travel",
+      "url": "https://holiday.njmurray.com/",
+      "repository": "https://github.com/NicJMurray/holiday",
+      "deployment": {
+        "type": "sites",
+        "name": "weekend-atlas",
+        "projectId": "appgprj_6b286fbe9f108191812bf8e00eee359b"
+      }
     }
   ]
 }
